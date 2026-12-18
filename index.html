@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SpaceLab</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2034%2034%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230b7a75%22/%3E%3Crect%20x%3D%227%22%20y%3D%229%22%20width%3D%2220%22%20height%3D%2213%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M12%2027h10M17%2022v5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M12%2015l3%203%206-6%22%20stroke%3D%22%239ff0e8%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var t = "light"; // default: terang
+        try {
+          if (sessionStorage.getItem("spacelab_theme") === "dark") t = "dark";
+        } catch (e) {}
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link rel="stylesheet" href="style.css?v=37" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+    <div id="topLoader" aria-hidden="true"></div>
+    <div class="app">
+      <div
+        class="nav-scrim"
+        id="navScrim"
+        data-act="closeNav"
+        aria-hidden="true"
+      ></div>
+      <aside class="side" id="side">
+        <div class="brand">
+          <svg class="brand-logo" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <defs>
+              <linearGradient id="slGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b82f6" />
+                <stop offset="100%" stop-color="#1d4ed8" />
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="32" height="32" rx="9" fill="url(#slGrad)" />
+            <rect
+              x="7"
+              y="9"
+              width="20"
+              height="13"
+              rx="2.5"
+              fill="none"
+              stroke="#fff"
+              stroke-width="2"
+            />
+            <path
+              d="M12 27h10M17 22v5"
+              stroke="#fff"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M12 15l3 3 6-6"
+              stroke="#dbeafe"
+              stroke-width="2"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div class="brand-text"><b>SpaceLab</b><small>Booking &amp; Lapor Lab</small></div>
+          <div class="brand-actions">
+            <button
+              type="button"
+              id="themeToggle"
+              class="theme-btn"
+              data-act="toggleTheme"
+              title="Ganti mode tampilan"
+              aria-label="Ganti mode tampilan"
+            >
+              <svg
+                class="tt-icon"
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <defs>
+                  <clipPath id="ttHalf"><rect x="0" y="0" width="24" height="17.2" /></clipPath>
+                </defs>
+                <g clip-path="url(#ttHalf)">
+                  <g class="tt-disc">
+                    <g class="tt-sun">
+                      <g transform="translate(12 11) scale(0.5) translate(-12 -12)" stroke-width="3.6">
+                        <circle cx="12" cy="12" r="4.2" />
+                        <path d="M12 1.5v2.3M12 20.2v2.3M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M1.5 12h2.3M20.2 12h2.3M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+                      </g>
+                    </g>
+                    <g class="tt-moon">
+                      <g transform="translate(12 23) scale(0.5) translate(-12 -12)" stroke-width="3.6">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                <path d="M3 17.6h18" stroke-width="1.5" opacity="0.7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="navToggle"
+              class="nav-btn"
+              data-act="toggleNav"
+              title="Buka menu"
+              aria-label="Buka menu"
+              aria-expanded="false"
+              aria-controls="sideDrawer"
+            >
+              <svg
+                class="ic-open"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+              <svg
+                class="ic-close"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="side-drawer" id="sideDrawer">
+          <nav id="nav" aria-label="Menu utama"></nav>
+          <div class="side-foot" id="sideFoot"></div>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar" id="topbar">
+          <div class="top-actions">
+            <div class="popover-wrap" id="notifWrap">
+              <button
+                type="button"
+                class="icon-btn"
+                id="notifBtn"
+                data-act="toggleNotif"
+                aria-label="Notifikasi"
+                aria-expanded="false"
+                title="Notifikasi"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span class="dot-badge" id="notifBadge" hidden>0</span>
+              </button>
+              <div class="popover" id="notifMenu" hidden></div>
+            </div>
+            <div class="popover-wrap" id="profileWrap">
+              <button
+                type="button"
+                class="profile-btn"
+                id="profileBtn"
+                data-act="toggleProfile"
+                aria-expanded="false"
+              >
+                <span class="avatar" id="topAvatar">SL</span>
+                <span class="profile-meta">
+                  <b id="topName">Pengguna</b>
+                  <small id="topRole">User</small>
+                </span>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="popover popover-sm" id="profileMenu" hidden></div>
+            </div>
+          </div>
+        </header>
+        <main class="main" id="main" tabindex="-1"><div class="boot-loading" role="status"><span class="spinner"></span>Memuat data…</div></main>
+      </div>
+    </div>
+    <div id="authRoot"></div>
+    <div id="modalRoot"></div>
+    <div id="toastRoot" aria-live="polite"></div>
+
+    <script src="qrcode.min.js"></script>
+    <script src="jsQR.js"></script>
+    <script src="app.js?v=107"></script>
+  </body>
+</html>
